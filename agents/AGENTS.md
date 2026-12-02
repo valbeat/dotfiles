@@ -54,7 +54,7 @@
 
 - ワークスペースマネージャーは Orca（worktree は `~/worktree/<host>/<owner>/<repo>/<name>`。`<host>/<owner>/<repo>` は origin の URL から取る。`.zshrc` の `git wt` も同じ場所に作る）。Orca 管理下かは `orca worktree current --json` で判定し、管理下なら `orca-cli` / `orchestration` スキル、素の iTerm2 なら `personal-tools:iterm2` スキルを使う
 - orchestration を使わせるには依頼に「監督して」「DAG で」「worker_done を待って」が要る（「別のエージェントに渡して」は full handoff 扱い）。worker の `--model` / `--effort` は `--agent claude` 専用
-- 書き込みのあるサブエージェント（実装・修正を任せるもの）は Agent tool の `isolation: "remote"` でクラウドに出す（2026-12-02 本人の決定）。読み取りだけの調査・探索・レビュー、未 push の変更・手元のファイル・Orca の状態・ログインの要るブラウザに触る作業、Orca のワーカー（orchestration）はローカルのまま。remote が使えないと返ったら `isolation: "worktree"` に戻す
+- 書き込みのあるサブエージェント（実装・修正を任せるもの）は Agent tool の `isolation: "remote"` でクラウドに出す（2026-12-02 本人の決定）。読み取りだけの調査・探索・レビュー、未 push の変更・手元のファイル・Orca の状態・ログインの要るブラウザに触る作業、Orca のワーカー（orchestration）はローカルのまま。remote が使えないと返ったらローカルで行う。`isolation: "worktree"` は既定のブランチから切られるので、今のブランチの続きの作業には使わず、isolation を付けずに行う
 - 引き継ぎ（`personal-tools:orca-handoff`）の既定はクラウド（`claude --cloud`）。Mac が要る作業だけ Orca に渡す。Codex Cloud は CLI から使えないので使わない
 - 定期実行の既定は Orca の automations。`/schedule`・`/loop`・cron はユーザーが明示したときだけ
 - `--loop` や自律的な複数タスク処理は worktree で行う（他セッションのブランチ切替と競合させない）
