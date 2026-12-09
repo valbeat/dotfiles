@@ -78,6 +78,7 @@ in
   imports = [
     ./claude.nix
     ./orca.nix
+    ./codex-update.nix
   ];
 
   home.file =
