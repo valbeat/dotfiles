@@ -174,3 +174,16 @@ the flake still evaluates and every setting is applied correctly.
 ## Author
 
 [valbeat](https://github.com/valbeat)
+
+## Codex CLI updates
+
+Home Manager registers a daily 04:15 LaunchAgent that runs `brew upgrade --cask
+codex`. Homebrew checks for updates before the upgrade; output and errors are
+written to `~/Library/Logs/codex-update.log` and `codex-update-error.log`.
+The Mac must have Homebrew installed and the user session active. An update
+missed during sleep runs on wake.
+
+Remove any older Volta installation with `volta uninstall @openai/codex` so
+that its shim does not take precedence over the Homebrew cask. Check with
+`which codex` and `codex --version`. Existing Codex sessions need a restart to
+use the updated CLI.
