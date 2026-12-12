@@ -1,0 +1,17 @@
+# Global mise config (~/.config/mise/config.toml). Managed by this repository.
+# Personal defaults only. No secrets, tokens or machine-specific paths here.
+
+[tools]
+# Ruby stays pinned globally, as it was before this change.
+ruby = "3.3.12"
+# Default Node.js when no project file selects one (was Volta's default).
+node = "22.23.4"
+# pnpm is deliberately not pinned here. Each repository declares its own pnpm
+# in package.json "packageManager"; until idiomatic "pnpm" is enabled, the
+# pnpm on PATH (or the one a project provides) is used as before.
+
+[settings]
+# Read .nvmrc / .node-version / package.json (devEngines.runtime only;
+# engines and the volta field are not read). Off by default in mise.
+# A project mise.toml (e.g. one pinning node) takes precedence over those files.
+idiomatic_version_file_enable_tools = ["node"]

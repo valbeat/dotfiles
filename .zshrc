@@ -242,17 +242,14 @@ path=(
     $path
 )
 
-# volta
-export VOLTA_HOME="$HOME/.volta"
-export PATH="$VOLTA_HOME/bin:$PATH"
-
 # anyenv
 export PATH="$HOME/.anyenv/bin:$PATH"
 if [ $commands[anyenv] ]; then
   eval "$(anyenv init -)"
 fi
 
-# mise (.tool-versions / mise.toml; takes precedence over volta and anyenv)
+# mise (.tool-versions / mise.toml / global ~/.config/mise/config.toml)
+# Interactive shells: PATH activation, re-evaluated on each prompt and cd.
 if [ $commands[mise] ]; then
   eval "$(mise activate zsh)"
 fi
@@ -1032,3 +1029,11 @@ export PATH="$HOME/.grok/bin:$PATH"
 fpath=(~/.grok/completions/zsh $fpath)
 autoload -Uz compinit && compinit -C
 # <<< grok installer <<<
+
+# mise shims last, so they come before Homebrew in every interactive shell even
+# when an interactive login shell ran `brew shellenv` from ~/.zprofile.
+# Non-interactive shells do not read ~/.zshrc; they get the shims from ~/.zshenv
+# (and ~/.zlogin when they are login shells).
+if [ -d "$HOME/.local/share/mise/shims" ]; then
+  export PATH="$HOME/.local/share/mise/shims:$PATH"
+fi
