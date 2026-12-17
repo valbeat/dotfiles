@@ -6,12 +6,15 @@
 ruby = "3.3.12"
 # Default Node.js when no project file selects one (was Volta's default).
 node = "22.23.4"
-# pnpm is deliberately not pinned here. Each repository declares its own pnpm
-# in package.json "packageManager"; until idiomatic "pnpm" is enabled, the
-# pnpm on PATH (or the one a project provides) is used as before.
+# pnpm is not pinned globally here. "pnpm" is enabled in
+# idiomatic_version_file_enable_tools below, so mise reads each repository's
+# package.json "packageManager" (e.g. "pnpm@10.13.1") and provides that pnpm
+# version through its shims. A repository without "packageManager" gets no
+# pnpm from mise.
 
 [settings]
 # Read .nvmrc / .node-version / package.json (devEngines.runtime only;
 # engines and the volta field are not read). Off by default in mise.
 # A project mise.toml (e.g. one pinning node) takes precedence over those files.
-idiomatic_version_file_enable_tools = ["node"]
+# "pnpm" makes mise follow package.json "packageManager" / devEngines.packageManager.
+idiomatic_version_file_enable_tools = ["node", "pnpm"]
