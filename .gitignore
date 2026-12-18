@@ -60,6 +60,9 @@ credentials
 !.config/gh/config.yml
 !.config/ghostty/
 !.config/yazi/
+!.config/mise/
+.config/mise/*
+!.config/mise/config.toml
 .vscode
 .aws
 # Ignore local config

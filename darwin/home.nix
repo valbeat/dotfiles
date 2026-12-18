@@ -27,6 +27,8 @@ let
     ".vim"
     ".vimrc"
     ".zshrc"
+    ".zshenv"
+    ".zlogin"
   ];
 
   # The agent home directories (~/.claude, ~/.codex, ~/.gemini) are NOT linked
@@ -70,6 +72,8 @@ let
     ".config/gh/config.yml"
     ".config/ghostty"
     ".config/yazi"
+    # Only the global config file: ~/.config/mise also holds its own state.
+    ".config/mise/config.toml"
   ];
 
   link = path: config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/${path}";

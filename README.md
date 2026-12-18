@@ -163,6 +163,46 @@ Roll back with `sudo darwin-rebuild --rollback`. The
 `$HOME ... is not owned by you` warning printed under `sudo` is benign —
 the flake still evaluates and every setting is applied correctly.
 
+## Node.js: migrating projects from Volta to mise
+
+Node.js is managed by [mise](https://mise.jdx.dev/) (`.config/mise/config.toml`,
+linked to `~/.config/mise/config.toml`). The global default is Node 22.23.4.
+mise reads `.nvmrc`, `.node-version` and `devEngines.runtime` in `package.json`,
+but it does **not** read the `volta` field. A project whose only pin is
+`"volta": { "node": "..." }` therefore falls back to the global default once
+Volta is no longer on `PATH`.
+
+Give each such project a version file that mise reads. For a personal
+repository, add `.node-version` with the `volta.node` value:
+
+```shell
+jq -r '.volta.node // empty' package.json > .node-version
+mise install
+node -v   # should print the volta.node version
+```
+
+For a team repository, `mise.toml` (for example `[tools]` with
+`node = "20.18.1"`) is an alternative, so the pin is visible to everyone.
+
+Projects that pinned Node only with `volta.node` (checked 2026-12-17):
+
+| repository | volta.node |
+| --- | --- |
+| valbeat/website | 22.23.4 |
+| TechBowl-japan/techtrain-frontend | 22.23.4 |
+| valbeat/remix-boilerplate | 22.14.0 |
+| valbeat/zenn-docs | 22.15.1 |
+| valbeat/slides | 23.11.0 |
+| TechBowl-japan/techtrain-api | 24.22.1 |
+| TechBowl-japan/jet-meijo-u-web | 20.18.1 |
+
+The TechBowl-japan repositories are handled separately, in their own pull
+requests after review. The `volta` field can stay in `package.json` for now.
+
+pnpm: `"pnpm"` is enabled in `idiomatic_version_file_enable_tools`, so mise
+provides the pnpm version declared in each repository's `package.json`
+`packageManager`.
+
 ## Contribution
 
 1. Fork ([https://github.com/valbeat/dotfiles/fork](https://github.com/valbeat/dotfiles/fork))
