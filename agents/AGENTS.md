@@ -40,6 +40,14 @@
 - 未コミットの変更を置いたままにしない。作業の区切りごとに commit する。自動コミットに巻き込まれたり、そのファイルの pull が止まったりする
 - 途中で止まった作業を引き継ぐときは、まず `git status` と `git diff` で作業ツリーに残った変更を確かめ、やり直さずその変更を活かして続きを仕上げる
 
+### GitHub の変化の待ち方
+
+- PR のレビュー・CI・マージを待つときは、`gh run watch`・`gh pr checks --watch`・`sleep` の繰り返しで何度も確認しに行かず、`gh event listen --resource <PR の URL> --event <種類> --timeout 10m` をバックグラウンドで動かして知らせを待つ。1 件届くと終了する。種類は `gh event listen --help` で見る
+- 終わったかどうかは知らせだけで決めず、`gh pr checks` / `gh pr view` で今の状態を読んで決める。読むのは `Listening for events.` が出た直後と、知らせか時間切れ（終了コード 8）で終了したとき。待ち始める前の変化は届かず、CI の知らせは check suite ごとに分かれて届くため。まだ終わっていなければもう一度待つ
+- `gh event listen` は PR だけが対象で、プレビュー中。次のときは従来の待ち方を使う
+  - PR の無い実行（`workflow_dispatch`、タグへの push など）: `gh run watch <run-id> --exit-status`
+  - 使えないとき（gh が 2.105.0 未満、アカウントが未登録、github.com 以外）: CI は `gh pr checks <PR> --watch`、レビューとマージは間隔を空けて `gh pr view`
+
 ## Claude Code
 
 ### モデル方針
