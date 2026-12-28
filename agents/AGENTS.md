@@ -43,10 +43,17 @@
 ### GitHub の変化の待ち方
 
 - PR のレビュー・CI・マージを待つときは、`gh run watch`・`gh pr checks --watch`・`sleep` の繰り返しで何度も確認しに行かず、`gh event listen --resource <PR の URL> --event <種類> --timeout 10m` をバックグラウンドで動かして知らせを待つ。1 件届くと終了する。種類は `gh event listen --help` で見る
-- 終わったかどうかは知らせだけで決めず、`gh pr checks` / `gh pr view` で今の状態を読んで決める。読むのは `Listening for events.` が出た直後と、知らせか時間切れ（終了コード 8）で終了したとき。待ち始める前の変化は届かず、CI の知らせは check suite ごとに分かれて届くため。まだ終わっていなければもう一度待つ
+- 終わったかどうかは知らせだけで決めず、`gh pr checks <PR>` / `gh pr view <PR>` で今の状態を読んで決める。読むのは `Listening for events` で始まる表示が出た直後と、知らせか時間切れ（終了コード 8）で終了したとき。待ち始める前の変化は届かず、CI の知らせは check suite ごとに分かれて届くため。まだ終わっていなければもう一度待つ
 - `gh event listen` は PR だけが対象で、プレビュー中。次のときは従来の待ち方を使う
+  - 残りが commit status だけの CI（知らせが届かない）: `gh pr checks <PR> --watch`
   - PR の無い実行（`workflow_dispatch`、タグへの push など）: `gh run watch <run-id> --exit-status`
-  - 使えないとき（gh が 2.105.0 未満、アカウントが未登録、github.com 以外）: CI は `gh pr checks <PR> --watch`、レビューとマージは間隔を空けて `gh pr view`
+  - 使えないとき（gh が 2.105.0 未満、アカウントが未登録、github.com 以外）: CI は `gh pr checks <PR> --watch`、レビューとマージは間隔を空けて `gh pr view <PR>`
+
+### Issue・PR の画像と動画
+
+- 見た目や動きが変わる PR と、画面の不具合を伝える Issue には、画像か短い動画を付ける。`gh pr` / `gh issue` の `create`・`edit`・`comment` に `--attach './after.png#画像の説明'` を渡す（複数なら繰り返す）。リポジトリに撮り方や付け方の決まりがあれば、そちらに従う
+- 付ける前に中身を開き、秘密の値・個人情報・公開前の情報が写っていないか確かめる。写っていれば撮り直す。公開リポジトリに付けたファイルは、ログインしていない人も見られる
+- `--attach` が使えないとき（gh が 2.99.0 未満、書き込み権限が無い、トークンが非対応、GitHub Enterprise Server）は、ファイルの場所を伝え、ブラウザで付けてもらう
 
 ## Claude Code
 
